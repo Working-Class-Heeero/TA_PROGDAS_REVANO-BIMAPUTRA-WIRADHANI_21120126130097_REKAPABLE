@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700.0" prefWidth="500.0" styleClass="rk-root" stylesheets="@Rekapable-Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.rekapable.rekapable.RekapablePresensiRequestController">
+   <children>
+      <VBox alignment="CENTER" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
+         <children>
+            <VBox maxWidth="452.0" spacing="6.0" styleClass="rk-panel">
+               <padding>
+                  <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
+               </padding>
+               <children>
+                  <Label alignment="CENTER" maxWidth="Infinity" styleClass="rk-title" text="AJUKAN PRESENSI">
+                     <VBox.margin>
+                        <Insets bottom="18.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label styleClass="rk-caption" text="Nama Mahasiswa" />
+                  <TextField fx:id="txtNama" promptText="Contoh: Santoso" />
+                  <Label styleClass="rk-caption" text="Tanggal Presensi">
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="txtTanggal" promptText="Contoh: 15/7/2026" />
+                  <Label styleClass="rk-caption" text="Mata Kuliah">
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </Label>
+                  <ChoiceBox fx:id="cbMataKuliah" maxWidth="Infinity" />
+                  <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onAjukan" styleClass="rk-primary" text="Ajukan Presensi">
+                     <VBox.margin>
+                        <Insets top="18.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#onKembali" text="Kembali Ke Menu">
+                     <VBox.margin>
+                        <Insets top="6.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

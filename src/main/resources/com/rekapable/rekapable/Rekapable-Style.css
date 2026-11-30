@@ -1,0 +1,214 @@
+/* =====================================================================
+   Rekapable-Style.css
+   Tema bersama untuk semua layar. Letakkan di folder yang sama dengan
+   file .fxml (dipanggil lewat stylesheets="@Rekapable-Style.css").
+   ===================================================================== */
+
+/* ---------- Palet & dasar ---------- */
+.rk-root {
+    -rk-ink:       #12312F;   /* teks utama */
+    -rk-muted:     #52706D;   /* teks sekunder */
+    -rk-line:      #D3E2E0;   /* garis halus */
+    -rk-field:     #A9C0BC;   /* garis input & tombol biasa */
+    -rk-mist:      #F1F7F6;   /* latar halaman */
+    -rk-accent:    #0F766E;   /* aksen: tombol utama, fokus */
+    -rk-accent-d:  #115E59;   /* aksen saat hover */
+    -rk-accent-dd: #134E4A;   /* aksen saat ditekan */
+    -rk-tint:      #DDF3F0;   /* sorotan lembut */
+    -rk-danger:    #B42318;
+
+    -fx-background-color: -rk-mist;
+    -fx-font-size: 14px;
+
+    /* arahkan warna bawaan JavaFX ke palet ini */
+    -fx-accent: -rk-accent;
+    -fx-focus-color: -rk-accent;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar: -rk-tint;
+    -fx-selection-bar-non-focused: #E8F1EF;
+    -fx-selection-bar-text: -rk-ink;
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: #F7FBFA;
+    -fx-table-cell-border-color: #E6EFEE;
+}
+
+/* ---------- Panel putih ---------- */
+.rk-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: -rk-line;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 118, 110, 0.10), 20, 0, 0, 6);
+}
+
+/* ---------- Teks ---------- */
+.rk-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rk-ink;
+}
+
+.rk-caption {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rk-muted;
+}
+
+.rk-error {
+    -fx-font-size: 13px;
+    -fx-text-fill: -rk-danger;
+}
+
+/* ---------- Input ---------- */
+.text-field {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rk-field;
+    -fx-border-radius: 10;
+    -fx-padding: 10px 12px;
+    -fx-text-fill: -rk-ink;
+    -fx-prompt-text-fill: #5F7C79;
+}
+
+.text-field:focused {
+    -fx-border-color: -rk-accent;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 118, 110, 0.30), 6, 0.6, 0, 0);
+}
+
+/* ---------- Pilihan (ChoiceBox) ---------- */
+.choice-box {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rk-field;
+    -fx-border-radius: 10;
+}
+
+.choice-box > .label {
+    -fx-padding: 10px 4px 10px 12px;
+    -fx-text-fill: -rk-ink;
+}
+
+.choice-box:hover,
+.choice-box:focused,
+.choice-box:showing {
+    -fx-border-color: -rk-accent;
+}
+
+.choice-box:focused {
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 118, 110, 0.30), 6, 0.6, 0, 0);
+}
+
+.menu-item:focused {
+    -fx-background-color: #DDF3F0;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: #12312F;
+}
+
+/* ---------- Tombol ---------- */
+/* Dasar = tombol biasa (putih, garis tipis) */
+.button {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-border-color: -rk-field;
+    -fx-border-radius: 10;
+    -fx-padding: 12px 18px;
+    -fx-text-fill: -rk-ink;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -rk-mist;
+    -fx-border-color: -rk-accent;
+}
+
+.button:armed {
+    -fx-background-color: -rk-tint;
+    -fx-border-color: -rk-accent;
+}
+
+.button:focused {
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 118, 110, 0.35), 6, 0.6, 0, 0);
+}
+
+/* Tombol utama (terisi) */
+.button.rk-primary {
+    -fx-background-color: -rk-accent;
+    -fx-border-color: -rk-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.button.rk-primary:hover {
+    -fx-background-color: -rk-accent-d;
+    -fx-border-color: -rk-accent-d;
+}
+
+.button.rk-primary:armed {
+    -fx-background-color: -rk-accent-dd;
+    -fx-border-color: -rk-accent-dd;
+}
+
+/* Tombol tolak (garis merah) */
+.button.rk-danger {
+    -fx-text-fill: -rk-danger;
+    -fx-border-color: #F1B5AE;
+}
+
+.button.rk-danger:hover {
+    -fx-background-color: #FEF3F2;
+    -fx-border-color: -rk-danger;
+}
+
+.button.rk-danger:armed {
+    -fx-background-color: #FEE4E2;
+    -fx-border-color: -rk-danger;
+}
+
+/* ---------- Tabel ---------- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-size: 38px;
+    -fx-padding: 0 10px;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent -rk-line transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-insets: 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rk-muted;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell {
+    -fx-cell-size: 40px;
+}
+
+.table-cell {
+    -fx-padding: 0 10px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-fill: -rk-ink;
+    -fx-border-color: transparent;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -rk-muted;
+}
