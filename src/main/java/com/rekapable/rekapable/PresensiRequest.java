@@ -4,9 +4,9 @@ public class PresensiRequest {
 
     public enum Status { MENUNGGU, DISETUJUI, DITOLAK }
 
-    private final String namaMahasiswa;
-    private final String mataKuliah;
-    private final String tanggal;
+    private String namaMahasiswa;
+    private String mataKuliah;
+    private String tanggal;
     private Status status = Status.MENUNGGU;
 
     public PresensiRequest(String namaMahasiswa, String mataKuliah, String tanggal) {

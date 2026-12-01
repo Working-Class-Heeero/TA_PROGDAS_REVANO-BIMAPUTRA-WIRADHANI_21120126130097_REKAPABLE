@@ -12,7 +12,7 @@ import java.util.Deque;
 public class Navigator {
     private static Stage stage;
     private static String halamanSaatIni;
-    private static final Deque<String> riwayatHalaman = new ArrayDeque<>();
+    private static Deque<String> riwayatHalaman = new ArrayDeque<>();
 
     public static void setStage(Stage s) { stage = s; }
 

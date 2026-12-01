@@ -4,8 +4,8 @@ import java.util.*;
 
 public class AntreanPresensi {
 
-    private static final Queue<PresensiRequest> antrean = new ArrayDeque<>();
-    private static final List<PresensiRequest> riwayat = new ArrayList<>();
+    private static Queue<PresensiRequest> antrean = new ArrayDeque<>();
+    private static List<PresensiRequest> riwayat = new ArrayList<>();
 
     public static void ajukan(PresensiRequest request) {
         antrean.offer(request);
