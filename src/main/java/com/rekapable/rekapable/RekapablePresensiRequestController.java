@@ -38,9 +38,23 @@ public class RekapablePresensiRequestController {
         }
 
         PresensiRequest request = new PresensiRequest(nama, mataKuliah, tanggal);
-        AntreanPresensi.ajukan(request);
 
-        tampilkanPesan(Alert.AlertType.INFORMATION, "Request presensi berhasil diajukan.");
+        boolean duplikat = false;
+        for (PresensiRequest r : AntreanPresensi.getAntrean()) {
+            if (r.getNamaMahasiswa().equalsIgnoreCase(nama) && r.getMataKuliah().equalsIgnoreCase(mataKuliah) && r.getTanggal().equalsIgnoreCase(tanggal)) {
+                duplikat = true;
+                break;
+            }
+        }
+
+        if (duplikat) {
+            tampilkanPesan(Alert.AlertType.WARNING, "Request presensi gagal diajukan. Detail presensi tidak boleh sama.");
+        }
+        else {
+            AntreanPresensi.ajukan(request);
+            tampilkanPesan(Alert.AlertType.INFORMATION, "Request presensi berhasil diajukan.");
+        }
+
         if (txtNama.isEditable()) {
             txtNama.clear();
         }
